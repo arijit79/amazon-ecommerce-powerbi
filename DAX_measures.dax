@@ -1,0 +1,10 @@
+-- Power BI DAX measures. Build the .pbix by importing data/amazon_orders_cleaned.csv into Power BI Desktop (single fact table: orders).
+Total Sales = SUM(orders[sales])
+Total Profit = SUM(orders[profit])
+Profit Margin % = DIVIDE([Total Profit],[Total Sales])
+Orders = COUNTROWS(orders)
+Avg Order Value = DIVIDE([Total Sales],[Orders])
+Return Rate % = DIVIDE(SUM(orders[returned]),[Orders])
+Deep Discount Sales = CALCULATE([Total Sales], orders[discount_pct] >= 30)
+Deep Discount Margin % = CALCULATE([Profit Margin %], orders[discount_pct] >= 30)
+Sales MoM % = VAR Prev = CALCULATE([Total Sales], DATEADD(orders[order_date],-1,MONTH)) RETURN DIVIDE([Total Sales]-Prev,Prev)
